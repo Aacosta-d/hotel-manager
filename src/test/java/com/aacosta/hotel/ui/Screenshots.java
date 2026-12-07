@@ -21,6 +21,7 @@ public final class Screenshots {
         Services services = new Services(Database.fromEnvironment());
         User desk = services.accounts().logIn("desk@hotel.test", "demo1234");
         User guest = services.accounts().logIn("guest@hotel.test", "demo1234");
+        User admin = services.accounts().logIn("admin@hotel.test", "demo1234");
         var profile = services.guests().forUser(guest);
         SwingUtilities.invokeAndWait(Theme::install);
         for (boolean spanish : new boolean[] {false, true}) {
@@ -28,9 +29,17 @@ public final class Screenshots {
             String suffix = spanish ? "-es.png" : "-en.png";
             save("login" + suffix, () -> new LoginWindow(services));
             save("today" + suffix, () -> new MainWindow(services, desk, null));
+            save("reservations" + suffix, () -> adminAt(services, admin, 1));
+            save("rooms" + suffix, () -> adminAt(services, admin, 3));
             save("booking" + suffix, () -> new MainWindow(services, guest, profile));
         }
         System.exit(0);
+    }
+
+    private static JFrame adminAt(Services services, User admin, int section) {
+        MainWindow window = new MainWindow(services, admin, null);
+        window.open(section);
+        return window;
     }
 
     private static void save(String name, Supplier<JFrame> factory) throws Exception {

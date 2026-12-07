@@ -31,8 +31,7 @@ public final class LoginWindow extends JFrame {
     }
 
     private void build() {
-        JPanel brand = new JPanel(new MigLayout("insets 48, fill, wrap", "[]", "push[]8[]push"));
-        brand.setBackground(Theme.BROWN);
+        JPanel brand = new HotelArt(new MigLayout("insets 56 48 48 48, wrap", "[]", "[]8[]"));
         JLabel name = Ui.title("Hotel Manager");
         name.setForeground(Theme.AMBER);
         brand.add(name);

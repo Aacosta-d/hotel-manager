@@ -10,7 +10,6 @@ import com.toedter.calendar.JDateChooser;
 import java.awt.Color;
 import java.time.LocalDate;
 import java.util.List;
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -22,11 +21,12 @@ final class TodayPanel extends JPanel {
 
     private final Services services;
     private final JDateChooser day = Ui.datePicker(LocalDate.now());
-    private final JPanel board = new JPanel(new MigLayout("insets 0, wrap 4, fillx", "[grow, fill, sg]", ""));
+    private final JPanel board = new JPanel(new MigLayout("insets 0, gap 12, wrap 4, fillx", "[grow, fill, sg]", ""));
+    private final JPanel summary = new JPanel(new MigLayout("insets 0", "[]8[]", ""));
     private final DataTable<Reservation> arrivals = Screens.reservationTable();
 
     TodayPanel(Services services) {
-        super(new MigLayout("insets 28, fill, wrap 2", "[grow, fill][]", "[]16[grow 55, fill]20[]8[grow 45, fill]"));
+        super(new MigLayout("insets 28, fill, wrap 2", "[grow, fill][]", "[]8[]16[fill]24[]8[grow, fill]"));
         this.services = services;
         day.addPropertyChangeListener("date", e -> refresh());
         JButton checkIn = Ui.primary(t("Check in"));
@@ -45,7 +45,8 @@ final class TodayPanel extends JPanel {
 
         add(Ui.title(t("Room status")));
         add(day);
-        add(scroll, "span, grow, hmin 170");
+        add(summary, "span");
+        add(scroll, "span, grow, hmin 180, hmax 280");
         add(heading);
         add(checkIn, "right");
         add(arrivals, "span, grow, h 100:160:");
@@ -62,16 +63,19 @@ final class TodayPanel extends JPanel {
 
     private void showRooms(List<RoomDay> rooms) {
         board.removeAll();
+        summary.removeAll();
+        for (String state : List.of("Available", "Reserved", "Occupied", "Maintenance")) {
+            long count = rooms.stream().filter(r -> r.state().equals(state)).count();
+            summary.add(new Pill(count + "  " + t(state), Theme.state(state)));
+        }
+        summary.revalidate();
         for (RoomDay item : rooms) {
-            JPanel card = new JPanel(new MigLayout("insets 12 14 12 14, wrap 2, fillx", "[]push[]", "[]2[]"));
-            card.setBackground(Color.WHITE);
-            card.setBorder(BorderFactory.createLineBorder(Theme.LINE));
+            Color color = Theme.state(item.state());
+            JPanel card = new Card(new MigLayout("insets 14 20 14 14, wrap 2, fillx", "[]push[]", "[]4[]"), color);
             JLabel number = new JLabel(item.room().number());
             number.putClientProperty("FlatLaf.styleClass", "h2");
-            JLabel state = Ui.text(t(item.state()), Theme.state(item.state()));
-            state.putClientProperty("FlatLaf.styleClass", "semibold");
             card.add(number);
-            card.add(state);
+            card.add(new Pill(t(item.state()), color));
             card.add(Ui.text(item.room().type().name(), Theme.MUTED), "span");
             board.add(card);
         }

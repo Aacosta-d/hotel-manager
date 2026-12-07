@@ -16,7 +16,13 @@ Desktop app to run a small hotel: rooms, guests, reservations and arrivals. Buil
 | **Receptionist** | See every room's state on any date, check in today's arrivals, manage guests and book for them |
 | **Admin** | All of the above, plus rooms, room types, maintenance and staff accounts |
 
-![Booking screen](docs/booking-en.png)
+## Screenshots
+
+| Login | Book a stay |
+|---|---|
+| ![Login](docs/login-en.png) | ![Book a stay](docs/booking-en.png) |
+| **Reservations** | **Room administration** |
+| ![Reservations](docs/reservations-en.png) | ![Room administration](docs/rooms-en.png) |
 
 ## Run it
 

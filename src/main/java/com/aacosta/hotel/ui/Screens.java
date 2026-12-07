@@ -45,7 +45,7 @@ final class Screens {
                 new DataTable.Column<>("Dates", r -> Ui.dates(r.stay())),
                 new DataTable.Column<>("People", Reservation::people),
                 new DataTable.Column<>("Total", r -> Ui.money(r.total())),
-                new DataTable.Column<>("Status", r -> Ui.label(r.status())));
+                new DataTable.Column<>("Status", r -> new DataTable.Status(Ui.label(r.status()), Theme.status(r.status()))));
     }
 
     JComponent reservations(Callable<List<Reservation>> source) {
@@ -171,7 +171,8 @@ final class Screens {
         Page<User> page = new Page<>("Accounts", new DataTable<>(
                 new DataTable.Column<>("Email", User::email),
                 new DataTable.Column<>("Role", u -> Ui.label(u.role())),
-                new DataTable.Column<>("Status", u -> t(u.active() ? "Active" : "Inactive"))));
+                new DataTable.Column<>("Status", u -> new DataTable.Status(
+                        t(u.active() ? "Active" : "Inactive"), Theme.state(u.active() ? "Available" : "Maintenance")))));
         page.action("Add staff", true, () -> {
             JTextField email = new JTextField();
             JPasswordField password = new JPasswordField();

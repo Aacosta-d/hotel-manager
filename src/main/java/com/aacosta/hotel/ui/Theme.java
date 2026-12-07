@@ -1,5 +1,6 @@
 package com.aacosta.hotel.ui;
 
+import com.aacosta.hotel.model.ReservationStatus;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 import com.formdev.flatlaf.fonts.roboto.FlatRobotoFont;
@@ -37,10 +38,11 @@ public final class Theme {
         UIManager.put("Button.margin", new Insets(7, 16, 7, 16));
         UIManager.put("TextField.margin", new Insets(7, 10, 7, 10));
         UIManager.put("PasswordField.margin", new Insets(7, 10, 7, 10));
-        UIManager.put("Table.rowHeight", 36);
+        UIManager.put("Table.rowHeight", 40);
         UIManager.put("Table.cellMargins", new Insets(2, 12, 2, 12));
         UIManager.put("TableHeader.cellMargins", new Insets(2, 12, 2, 12));
-        UIManager.put("TableHeader.alignment", "leading");
+        UIManager.put("TableHeader.background", new Color(0xF8EEDF));
+        UIManager.put("TableHeader.foreground", MUTED);
         UIManager.put("Table.showHorizontalLines", true);
         UIManager.put("Table.gridColor", LINE);
         UIManager.put("Table.selectionBackground", new Color(0xFCE9BD));
@@ -48,6 +50,14 @@ public final class Theme {
         UIManager.put("Table.selectionInactiveBackground", new Color(0xFCE9BD));
         UIManager.put("Table.selectionInactiveForeground", BROWN);
         UIManager.put("TableHeader.height", 36);
+    }
+
+    static Color status(ReservationStatus status) {
+        return switch (status) {
+            case PENDING -> state("Reserved");
+            case CHECKED_IN -> state("Occupied");
+            case CANCELLED -> state("Maintenance");
+        };
     }
 
     static Color state(String state) {

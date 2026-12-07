@@ -16,7 +16,13 @@ Aplicación de escritorio para administrar un hotel pequeño: habitaciones, hué
 | **Recepcionista** | Ver el estado de las habitaciones en cualquier fecha, registrar las llegadas de hoy, administrar huéspedes y reservar por ellos |
 | **Administrador** | Todo lo anterior, más habitaciones, tipos, mantenimiento y cuentas del personal |
 
-![Pantalla de reservación](docs/booking-es.png)
+## Capturas
+
+| Inicio de sesión | Reservar |
+|---|---|
+| ![Inicio de sesión](docs/login-es.png) | ![Reservar](docs/booking-es.png) |
+| **Reservaciones** | **Administración de habitaciones** |
+| ![Reservaciones](docs/reservations-es.png) | ![Administración de habitaciones](docs/rooms-es.png) |
 
 ## Cómo ejecutarla
 

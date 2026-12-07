@@ -82,6 +82,11 @@ public final class MainWindow extends JFrame {
         revalidate();
     }
 
+    /** Opens a section by its position in the sidebar. */
+    void open(int index) {
+        java.util.Collections.list(sections.getElements()).get(index).doClick(0);
+    }
+
     private void section(String title, Supplier<JComponent> factory) {
         JToggleButton button = new JToggleButton(t(title));
         button.setHorizontalAlignment(SwingConstants.LEFT);
