@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md)
 
-[![CI](https://github.com/Aacosta-d/Gestor-de-habitaciones/actions/workflows/ci.yml/badge.svg)](https://github.com/Aacosta-d/Gestor-de-habitaciones/actions/workflows/ci.yml)
+[![CI](https://github.com/Aacosta-d/hotel-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/Aacosta-d/hotel-manager/actions/workflows/ci.yml)
 
 Desktop app to run a small hotel: rooms, guests, reservations and arrivals. Built with **Java 21, Swing, JDBC and MySQL**, with an interface in English and Spanish.
 
