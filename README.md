@@ -6,23 +6,43 @@
 
 Desktop app to run a small hotel: rooms, guests, reservations and arrivals. Built with **Java 21, Swing, JDBC and MySQL**, with an interface in English and Spanish.
 
-![Front desk with the state of every room](docs/today-en.png)
+![Front desk with two weeks of occupancy](docs/desk-occupancy-en.png)
 
 ## What it does
 
 | Role | Can do |
 |---|---|
 | **Guest** | Sign up, search free rooms by date, book one or several, cancel pending reservations |
-| **Receptionist** | See every room's state on any date, check in today's arrivals, manage guests and book for them |
+| **Receptionist** | See two weeks of occupancy at a glance, check in today's arrivals, manage guests and book for them |
 | **Admin** | All of the above, plus rooms, room types, maintenance and staff accounts |
 
 ## Screenshots
 
-| Login | Book a stay |
+### Guest
+
+| Book a stay | My reservations |
 |---|---|
-| ![Login](docs/login-en.png) | ![Book a stay](docs/booking-en.png) |
-| **Reservations** | **Room administration** |
-| ![Reservations](docs/reservations-en.png) | ![Room administration](docs/rooms-en.png) |
+| ![Book a stay](docs/guest-booking-en.png) | ![My reservations](docs/guest-reservations-en.png) |
+
+### Receptionist
+
+| Two weeks of occupancy | Guests |
+|---|---|
+| ![Two weeks of occupancy](docs/desk-occupancy-en.png) | ![Guests](docs/desk-guests-en.png) |
+
+### Administrator
+
+| Reservations | Rooms |
+|---|---|
+| ![Reservations](docs/admin-reservations-en.png) | ![Rooms](docs/admin-rooms-en.png) |
+
+| Room types | Maintenance |
+|---|---|
+| ![Room types](docs/admin-room-types-en.png) | ![Maintenance](docs/admin-maintenance-en.png) |
+
+| Accounts | Login (all roles) |
+|---|---|
+| ![Accounts](docs/admin-accounts-en.png) | ![Login (all roles)](docs/login-en.png) |
 
 ## Run it
 
@@ -66,3 +86,5 @@ The app connects straight to MySQL, so roles are enforced by the interface and n
 ## History
 
 First version in 2025. In December 2026 it was restructured into layers, with a new interface, a versioned schema, tests and a Spanish translation.
+
+The interface uses [Source Sans](src/main/resources/fonts/OFL.txt) (SIL Open Font License).

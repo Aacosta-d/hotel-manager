@@ -6,7 +6,6 @@ import com.aacosta.hotel.Services;
 import com.aacosta.hotel.model.Guest;
 import com.aacosta.hotel.model.User;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.util.function.Supplier;
 import javax.swing.ButtonGroup;
 import javax.swing.JComponent;
@@ -33,18 +32,16 @@ public final class MainWindow extends JFrame {
         this.user = user;
         this.guest = guest;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(1180, 720);
+        setSize(1240, 820);
         setLocationRelativeTo(null);
         build();
     }
 
     private void build() {
         sidebar = new JPanel(new MigLayout("insets 24 14 18 14, wrap, filly", "[180!, fill]", ""));
-        sidebar.setBackground(Theme.BROWN);
+        sidebar.setBackground(Theme.SURFACE);
         sections = new ButtonGroup();
-        JLabel brand = new JLabel("Hotel Manager");
-        brand.putClientProperty("FlatLaf.styleClass", "h2");
-        brand.setForeground(Theme.AMBER);
+        JLabel brand = Ui.heading("Hotel Manager");
         sidebar.add(brand, "gapleft 8, gapbottom 18");
 
         Screens screens = new Screens(services, user);
@@ -54,12 +51,12 @@ public final class MainWindow extends JFrame {
                 section("My reservations", () -> screens.reservations(() -> services.reservations().forGuest(guest)));
             }
             case RECEPTIONIST -> {
-                section("Today", () -> new TodayPanel(services));
+                section("Front desk", () -> new FrontDeskPanel(services));
                 section("Guests", screens::guests);
                 section("Reservations", () -> screens.reservations(services.reservations()::all));
             }
             case ADMIN -> {
-                section("Today", () -> new TodayPanel(services));
+                section("Front desk", () -> new FrontDeskPanel(services));
                 section("Reservations", () -> screens.reservations(services.reservations()::all));
                 section("Guests", screens::guests);
                 section("Rooms", screens::rooms);
@@ -68,7 +65,7 @@ public final class MainWindow extends JFrame {
                 section("Accounts", screens::accounts);
             }
         }
-        sidebar.add(Ui.text(user.email(), new Color(0xD9C8B8)), "pushy, bottom, gapleft 8");
+        sidebar.add(Ui.text(user.email(), Theme.MUTED), "pushy, bottom, gapleft 8");
         sidebar.add(Ui.languageSwitch(this::build));
         sidebar.add(Ui.button(t("Log out"), () -> {
             new LoginWindow(services).setVisible(true);
@@ -91,10 +88,9 @@ public final class MainWindow extends JFrame {
         JToggleButton button = new JToggleButton(t(title));
         button.setHorizontalAlignment(SwingConstants.LEFT);
         button.putClientProperty("JButton.buttonType", "toolBarButton");
-        button.putClientProperty("FlatLaf.style", "toolbar.selectedBackground: #F5B82E; "
-                + "toolbar.hoverBackground: #5A3A25; toolbar.margin: 8,10,8,10");
-        button.setForeground(Color.WHITE);
-        button.addItemListener(e -> button.setForeground(button.isSelected() ? Theme.BROWN : Color.WHITE));
+        button.putClientProperty("FlatLaf.style", "toolbar.selectedBackground: #DCEAE4; "
+                + "toolbar.hoverBackground: #E8EEEB; toolbar.margin: 6,10,6,10");
+        button.addItemListener(e -> button.setFont(button.isSelected() ? Theme.SEMIBOLD.deriveFont(15f) : null));
         button.addActionListener(e -> {
             screen.removeAll();
             screen.add(factory.get());

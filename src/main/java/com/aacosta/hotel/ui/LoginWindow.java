@@ -6,7 +6,6 @@ import com.aacosta.hotel.Services;
 import com.aacosta.hotel.model.Guest;
 import com.aacosta.hotel.model.Role;
 import com.aacosta.hotel.model.User;
-import java.awt.Color;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -25,27 +24,21 @@ public final class LoginWindow extends JFrame {
         super("Hotel Manager");
         this.services = services;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(860, 540);
+        setSize(560, 560);
         setLocationRelativeTo(null);
         build();
     }
 
     private void build() {
-        JPanel brand = new HotelArt(new MigLayout("insets 56 48 48 48, wrap", "[]", "[]8[]"));
-        JLabel name = Ui.title("Hotel Manager");
-        name.setForeground(Theme.AMBER);
-        brand.add(name);
-        brand.add(Ui.text("<html><div style='width:170px'>" + t("Rooms, guests and reservations in one place.") + "</div></html>", Color.WHITE));
-
         JTextField email = new JTextField();
         JPasswordField password = new JPasswordField();
         JButton logIn = Ui.primary(t("Log in"));
         logIn.addActionListener(e -> logIn(logIn, email.getText(), new String(password.getPassword())));
         getRootPane().setDefaultButton(logIn);
 
-        JPanel form = new JPanel(new MigLayout("insets 24 48 48 48, fill, wrap", "[grow, fill]", "[]push[]18[]4[]12[]4[]20[]8[]push"));
-        form.add(Ui.languageSwitch(this::build), "right, growx 0");
-        form.add(Ui.title(t("Welcome back")));
+        JPanel form = new JPanel(new MigLayout("insets 0, wrap", "[340!, fill]", "[]2[]28[]4[]14[]4[]22[]8[]"));
+        form.add(Ui.title("Hotel Manager"));
+        form.add(Ui.text(t("Log in to continue"), Theme.MUTED));
         form.add(new JLabel(t("Email")));
         form.add(email);
         form.add(new JLabel(t("Password")));
@@ -53,8 +46,8 @@ public final class LoginWindow extends JFrame {
         form.add(logIn);
         form.add(Ui.button(t("Create a guest account"), this::register));
 
-        JPanel content = new JPanel(new MigLayout("insets 0, gap 0, fill", "[340!, fill][grow, fill]", "[grow, fill]"));
-        content.add(brand);
+        JPanel content = new JPanel(new MigLayout("insets 20, fill, wrap", "[grow, center]", "[][grow, center]40"));
+        content.add(Ui.languageSwitch(this::build), "right");
         content.add(form);
         setContentPane(content);
         revalidate();

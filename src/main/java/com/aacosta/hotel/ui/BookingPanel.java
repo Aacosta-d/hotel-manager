@@ -31,8 +31,8 @@ final class BookingPanel extends JPanel {
     final DataTable<Room> table = new DataTable<>(
             new DataTable.Column<>("Room", Room::number),
             new DataTable.Column<>("Type", r -> r.type().name()),
-            new DataTable.Column<>("Capacity", r -> r.type().capacity()),
-            new DataTable.Column<>("Per night", r -> Ui.money(r.type().nightlyRate())),
+            new DataTable.Column<>("Capacity", r -> r.type().capacity(), true),
+            new DataTable.Column<>("Per night", r -> Ui.money(r.type().nightlyRate()), true),
             new DataTable.Column<>("Description", r -> r.type().description()));
     /** The dates of the list on screen. Editing the pickers without searching again does not change them. */
     private Stay searched;
@@ -52,7 +52,7 @@ final class BookingPanel extends JPanel {
         filters.add(Ui.button(t("Search rooms"), this::search));
 
         JPanel footer = new JPanel(new MigLayout("insets 0, fillx", "[grow][]", "[]"));
-        total.putClientProperty("FlatLaf.styleClass", "h3");
+        total.setFont(Theme.SEMIBOLD.deriveFont(17f));
         footer.add(total);
         footer.add(book);
 

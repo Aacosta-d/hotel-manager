@@ -43,9 +43,9 @@ final class Screens {
                 new DataTable.Column<>("Guest", Reservation::guestName),
                 new DataTable.Column<>("Rooms", Reservation::rooms),
                 new DataTable.Column<>("Dates", r -> Ui.dates(r.stay())),
-                new DataTable.Column<>("People", Reservation::people),
-                new DataTable.Column<>("Total", r -> Ui.money(r.total())),
-                new DataTable.Column<>("Status", r -> new DataTable.Status(Ui.label(r.status()), Theme.status(r.status()))));
+                new DataTable.Column<>("People", Reservation::people, true),
+                new DataTable.Column<>("Total", r -> Ui.money(r.total()), true),
+                new DataTable.Column<>("Status", r -> Ui.label(r.status())));
     }
 
     JComponent reservations(Callable<List<Reservation>> source) {
@@ -100,8 +100,8 @@ final class Screens {
         Page<Room> page = new Page<>("Rooms", new DataTable<>(
                 new DataTable.Column<>("Room", Room::number),
                 new DataTable.Column<>("Type", r -> r.type().name()),
-                new DataTable.Column<>("Capacity", r -> r.type().capacity()),
-                new DataTable.Column<>("Per night", r -> Ui.money(r.type().nightlyRate()))));
+                new DataTable.Column<>("Capacity", r -> r.type().capacity(), true),
+                new DataTable.Column<>("Per night", r -> Ui.money(r.type().nightlyRate()), true)));
         page.action("Add room", true, () -> editRoom(page, null));
         page.action("Edit", false, () -> editRoom(page, page.table.selectedOne()));
         page.source(services.rooms()::all);
@@ -124,8 +124,8 @@ final class Screens {
     JComponent roomTypes() {
         Page<RoomType> page = new Page<>("Room types", new DataTable<>(
                 new DataTable.Column<>("Name", RoomType::name),
-                new DataTable.Column<>("Capacity", RoomType::capacity),
-                new DataTable.Column<>("Per night", r -> Ui.money(r.nightlyRate())),
+                new DataTable.Column<>("Capacity", RoomType::capacity, true),
+                new DataTable.Column<>("Per night", r -> Ui.money(r.nightlyRate()), true),
                 new DataTable.Column<>("Description", RoomType::description)));
         page.action("Add type", true, () -> editType(page, new RoomType(0, "", 2, new BigDecimal("1000"), "")));
         page.action("Edit", false, () -> editType(page, page.table.selectedOne()));
@@ -171,8 +171,7 @@ final class Screens {
         Page<User> page = new Page<>("Accounts", new DataTable<>(
                 new DataTable.Column<>("Email", User::email),
                 new DataTable.Column<>("Role", u -> Ui.label(u.role())),
-                new DataTable.Column<>("Status", u -> new DataTable.Status(
-                        t(u.active() ? "Active" : "Inactive"), Theme.state(u.active() ? "Available" : "Maintenance")))));
+                new DataTable.Column<>("Status", u -> t(u.active() ? "Active" : "Inactive"))));
         page.action("Add staff", true, () -> {
             JTextField email = new JTextField();
             JPasswordField password = new JPasswordField();

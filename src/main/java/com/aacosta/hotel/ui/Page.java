@@ -18,7 +18,7 @@ class Page<T> extends JPanel {
     private Callable<List<T>> source;
 
     Page(String title, DataTable<T> table) {
-        super(new MigLayout("insets 28, fill, wrap", "[grow, fill]", "[][][grow, fill]"));
+        super(new MigLayout("insets 24 28 20 28, fill, wrap", "[grow, fill]", "[]14[]12[grow, fill]"));
         this.table = table;
         add(Ui.title(t(title)));
         add(actions);

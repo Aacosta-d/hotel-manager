@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.aacosta.hotel.db.Database;
 import com.aacosta.hotel.model.Gender;
 import com.aacosta.hotel.model.Guest;
+import com.aacosta.hotel.model.Occupancy;
 import com.aacosta.hotel.model.Reservation;
 import com.aacosta.hotel.model.Role;
 import com.aacosta.hotel.model.Room;
@@ -72,8 +73,8 @@ class HotelIntegrationTest {
         return rooms.available(stay).contains(room);
     }
 
-    private String stateToday() throws SQLException {
-        return rooms.statusOn(today).stream().filter(d -> d.room().equals(room)).findFirst().orElseThrow().state();
+    private Occupancy.State stateToday() throws SQLException {
+        return rooms.occupancy(days(0, 1)).stream().filter(o -> o.roomId() == room.id()).findFirst().orElseThrow().state();
     }
 
     @Test
@@ -122,10 +123,10 @@ class HotelIntegrationTest {
         reservations.book(guest, days(0, 1), 1, Set.of(room.id()));
         reservations.book(guest, days(5, 6), 1, Set.of(room.id()));
         List<Reservation> list = reservations.forGuest(guest);
-        assertEquals("Reserved", stateToday());
+        assertEquals(Occupancy.State.RESERVED, stateToday());
         assertThrows(ValidationException.class, () -> reservations.checkIn(list.get(0)));
         reservations.checkIn(list.get(1));
-        assertEquals("Occupied", stateToday());
+        assertEquals(Occupancy.State.OCCUPIED, stateToday());
         assertThrows(ValidationException.class, () -> reservations.cancel(list.get(1)));
     }
 
@@ -139,7 +140,7 @@ class HotelIntegrationTest {
     @Test
     void maintenanceBlocksBookingsAndRespectsExistingOnes() throws SQLException {
         rooms.scheduleMaintenance(room, days(0, 2), "Paint");
-        assertEquals("Maintenance", stateToday());
+        assertEquals(Occupancy.State.MAINTENANCE, stateToday());
         assertThrows(ValidationException.class, () -> reservations.book(guest, days(1, 3), 1, Set.of(room.id())));
         reservations.book(guest, days(2, 4), 1, Set.of(room.id()));
         assertThrows(ValidationException.class, () -> rooms.scheduleMaintenance(room, days(3, 5), "Paint"));

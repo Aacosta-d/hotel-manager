@@ -9,21 +9,20 @@ import java.util.List;
 import java.util.function.Function;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
-import net.miginfocom.swing.MigLayout;
 
 /** Read-only table that keeps the original objects, so screens never parse cell text. */
 final class DataTable<T> extends JScrollPane {
 
-    record Column<T>(String title, Function<T, Object> value) { }
-
-    /** A cell value drawn as a colored pill. */
-    record Status(String text, Color color) { }
+    record Column<T>(String title, Function<T, Object> value, boolean number) {
+        Column(String title, Function<T, Object> value) {
+            this(title, value, false);
+        }
+    }
 
     private final JTable table;
     private final AbstractTableModel model;
@@ -54,29 +53,49 @@ final class DataTable<T> extends JScrollPane {
         };
         table = new JTable(model);
         table.getTableHeader().setReorderingAllowed(false);
-        table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable t, Object value, boolean selected, boolean focus, int row, int column) {
-                if (value instanceof Status status) {
-                    JPanel cell = new JPanel(new MigLayout("insets 0 10 0 10, filly", "[]", "[center]"));
-                    cell.setBackground(selected ? t.getSelectionBackground() : t.getBackground());
-                    cell.add(new Pill(status.text(), status.color()));
-                    return cell;
+        for (int i = 0; i < columns.length; i++) {
+            int alignment = columns[i].number() ? SwingConstants.RIGHT : SwingConstants.LEFT;
+            table.getColumnModel().getColumn(i).setCellRenderer(renderer(alignment));
+            table.getColumnModel().getColumn(i).setHeaderRenderer((t, value, selected, focus, row, column) -> {
+                Component cell = t.getTableHeader().getDefaultRenderer()
+                        .getTableCellRendererComponent(t, value, selected, focus, row, column);
+                if (cell instanceof JLabel label) {
+                    label.setHorizontalAlignment(alignment);
                 }
-                return super.getTableCellRendererComponent(t, value, selected, false, row, column);
-            }
-        });
-        if (table.getTableHeader().getDefaultRenderer() instanceof JLabel header) {
-            header.setHorizontalAlignment(SwingConstants.LEADING);
+                return cell;
+            });
         }
         setViewportView(table);
-        setBorder(BorderFactory.createLineBorder(Theme.LINE));
+        setBorder(BorderFactory.createEmptyBorder());
         getViewport().setBackground(Color.WHITE);
+    }
+
+    private static DefaultTableCellRenderer renderer(int alignment) {
+        DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable t, Object value, boolean selected, boolean focus, int row, int column) {
+                return super.getTableCellRendererComponent(t, value, selected, false, row, column);
+            }
+        };
+        renderer.setHorizontalAlignment(alignment);
+        return renderer;
     }
 
     void setRows(List<T> newRows) {
         rows = newRows;
         model.fireTableDataChanged();
+        fitColumns();
+    }
+
+    /** Shares the width according to the longest text of each column. */
+    private void fitColumns() {
+        for (int column = 0; column < table.getColumnCount(); column++) {
+            int longest = table.getColumnName(column).length();
+            for (int row = 0; row < table.getRowCount(); row++) {
+                longest = Math.max(longest, String.valueOf(table.getValueAt(row, column)).length());
+            }
+            table.getColumnModel().getColumn(column).setPreferredWidth(40 + Math.min(longest, 45) * 8);
+        }
     }
 
     List<T> selected() {

@@ -145,15 +145,21 @@ final class Ui {
 
     static JButton primary(String text) {
         JButton button = new JButton(text);
-        button.setBackground(Theme.AMBER);
-        button.setForeground(Theme.BROWN);
-        button.putClientProperty("FlatLaf.styleClass", "semibold");
+        button.setBackground(Theme.GREEN);
+        button.setForeground(Color.WHITE);
+        button.setFont(Theme.SEMIBOLD.deriveFont(15f));
         return button;
     }
 
     static JLabel title(String text) {
         JLabel label = new JLabel(text);
-        label.putClientProperty("FlatLaf.styleClass", "h1");
+        label.setFont(Theme.SEMIBOLD.deriveFont(26f));
+        return label;
+    }
+
+    static JLabel heading(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(Theme.SEMIBOLD.deriveFont(18f));
         return label;
     }
 

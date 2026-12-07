@@ -6,23 +6,43 @@
 
 Aplicación de escritorio para administrar un hotel pequeño: habitaciones, huéspedes, reservaciones y llegadas. Hecha con **Java 21, Swing, JDBC y MySQL**, con interfaz en español e inglés.
 
-![Recepción con el estado de cada habitación](docs/today-es.png)
+![Recepción con dos semanas de ocupación](docs/desk-occupancy-es.png)
 
 ## Qué hace
 
 | Rol | Puede |
 |---|---|
 | **Huésped** | Registrarse, buscar habitaciones libres por fecha, reservar una o varias y cancelar reservaciones pendientes |
-| **Recepcionista** | Ver el estado de las habitaciones en cualquier fecha, registrar las llegadas de hoy, administrar huéspedes y reservar por ellos |
+| **Recepcionista** | Ver dos semanas de ocupación de un vistazo, registrar las llegadas de hoy, administrar huéspedes y reservar por ellos |
 | **Administrador** | Todo lo anterior, más habitaciones, tipos, mantenimiento y cuentas del personal |
 
 ## Capturas
 
-| Inicio de sesión | Reservar |
+### Huésped
+
+| Reservar | Mis reservaciones |
 |---|---|
-| ![Inicio de sesión](docs/login-es.png) | ![Reservar](docs/booking-es.png) |
-| **Reservaciones** | **Administración de habitaciones** |
-| ![Reservaciones](docs/reservations-es.png) | ![Administración de habitaciones](docs/rooms-es.png) |
+| ![Reservar](docs/guest-booking-es.png) | ![Mis reservaciones](docs/guest-reservations-es.png) |
+
+### Recepcionista
+
+| Dos semanas de ocupación | Huéspedes |
+|---|---|
+| ![Dos semanas de ocupación](docs/desk-occupancy-es.png) | ![Huéspedes](docs/desk-guests-es.png) |
+
+### Administrador
+
+| Reservaciones | Habitaciones |
+|---|---|
+| ![Reservaciones](docs/admin-reservations-es.png) | ![Habitaciones](docs/admin-rooms-es.png) |
+
+| Tipos de habitación | Mantenimiento |
+|---|---|
+| ![Tipos de habitación](docs/admin-room-types-es.png) | ![Mantenimiento](docs/admin-maintenance-es.png) |
+
+| Cuentas | Inicio de sesión (todos los roles) |
+|---|---|
+| ![Cuentas](docs/admin-accounts-es.png) | ![Inicio de sesión (todos los roles)](docs/login-es.png) |
 
 ## Cómo ejecutarla
 
@@ -66,3 +86,5 @@ La aplicación se conecta directo a MySQL, así que los roles los aplica la inte
 ## Historia
 
 Primera versión en 2025. En diciembre de 2026 se reestructuró por capas, con interfaz nueva, esquema versionado, pruebas y traducción al español.
+
+La interfaz usa [Source Sans](src/main/resources/fonts/OFL.txt) (SIL Open Font License).

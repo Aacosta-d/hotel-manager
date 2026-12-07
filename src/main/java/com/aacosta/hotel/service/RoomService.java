@@ -2,15 +2,14 @@ package com.aacosta.hotel.service;
 
 import com.aacosta.hotel.db.Database;
 import com.aacosta.hotel.model.Maintenance;
+import com.aacosta.hotel.model.Occupancy;
 import com.aacosta.hotel.model.Room;
-import com.aacosta.hotel.model.RoomDay;
 import com.aacosta.hotel.model.RoomType;
 import com.aacosta.hotel.model.Stay;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -60,18 +59,22 @@ public final class RoomService {
                 row -> row.getInt("id"), roomIds.toArray());
     }
 
-    public List<RoomDay> statusOn(LocalDate day) throws SQLException {
-        String sql = """
-                SELECT x.*, CASE
-                    WHEN EXISTS (SELECT 1 FROM room_maintenance m
-                                 WHERE m.room_id = x.id AND m.start_date <= ? AND m.end_date > ?) THEN 'Maintenance'
-                    ELSE COALESCE((SELECT IF(b.status = 'CHECKED_IN', 'Occupied', 'Reserved')
-                                   FROM reservation_rooms rr JOIN reservations b ON b.id = rr.reservation_id
-                                   WHERE rr.room_id = x.id AND b.status <> 'CANCELLED'
-                                     AND b.check_in <= ? AND b.check_out > ? LIMIT 1), 'Available')
-                    END AS state
-                FROM (""" + ROOMS + ") x ORDER BY x.number";
-        return db.query(sql, row -> new RoomDay(room(row), row.getString("state")), day, day, day, day);
+    /** Everything that occupies a room during the period: reservations and maintenance. */
+    public List<Occupancy> occupancy(Stay period) throws SQLException {
+        return db.query("""
+                SELECT rr.room_id, b.check_in AS start_date, b.check_out AS end_date, g.name AS label,
+                       IF(b.status = 'CHECKED_IN', 'OCCUPIED', 'RESERVED') AS state
+                FROM reservations b
+                JOIN reservation_rooms rr ON rr.reservation_id = b.id
+                JOIN guests g ON g.id = b.guest_id
+                WHERE b.status <> 'CANCELLED' AND b.check_in < ? AND b.check_out >= ?
+                UNION ALL
+                SELECT room_id, start_date, end_date, reason, 'MAINTENANCE'
+                FROM room_maintenance WHERE start_date < ? AND end_date >= ?
+                """, row -> new Occupancy(row.getInt("room_id"),
+                new Stay(row.getObject("start_date", LocalDate.class), row.getObject("end_date", LocalDate.class)),
+                row.getString("label"), Occupancy.State.valueOf(row.getString("state"))),
+                period.checkOut(), period.checkIn(), period.checkOut(), period.checkIn());
     }
 
     public void saveRoom(int id, String number, RoomType type) throws SQLException {

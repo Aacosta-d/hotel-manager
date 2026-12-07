@@ -3,6 +3,7 @@ package com.aacosta.hotel.ui;
 import com.aacosta.hotel.I18n;
 import com.aacosta.hotel.Services;
 import com.aacosta.hotel.db.Database;
+import com.aacosta.hotel.model.Guest;
 import com.aacosta.hotel.model.User;
 import java.awt.Component;
 import java.awt.Container;
@@ -28,16 +29,21 @@ public final class Screenshots {
             I18n.useSpanish(spanish);
             String suffix = spanish ? "-es.png" : "-en.png";
             save("login" + suffix, () -> new LoginWindow(services));
-            save("today" + suffix, () -> new MainWindow(services, desk, null));
-            save("reservations" + suffix, () -> adminAt(services, admin, 1));
-            save("rooms" + suffix, () -> adminAt(services, admin, 3));
-            save("booking" + suffix, () -> new MainWindow(services, guest, profile));
+            save("guest-booking" + suffix, () -> open(services, guest, profile, 0));
+            save("guest-reservations" + suffix, () -> open(services, guest, profile, 1));
+            save("desk-occupancy" + suffix, () -> open(services, desk, null, 0));
+            save("desk-guests" + suffix, () -> open(services, desk, null, 1));
+            save("admin-reservations" + suffix, () -> open(services, admin, null, 1));
+            save("admin-rooms" + suffix, () -> open(services, admin, null, 3));
+            save("admin-room-types" + suffix, () -> open(services, admin, null, 4));
+            save("admin-maintenance" + suffix, () -> open(services, admin, null, 5));
+            save("admin-accounts" + suffix, () -> open(services, admin, null, 6));
         }
         System.exit(0);
     }
 
-    private static JFrame adminAt(Services services, User admin, int section) {
-        MainWindow window = new MainWindow(services, admin, null);
+    private static JFrame open(Services services, User user, Guest profile, int section) {
+        MainWindow window = new MainWindow(services, user, profile);
         window.open(section);
         return window;
     }
